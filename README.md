@@ -1,16 +1,29 @@
-# React + Vite
+# Kismat Poudel | Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio site: [kismatpoudel.com.np](https://kismatpoudel.com.np)
 
-Currently, two official plugins are available:
+Built with React, Vite and Tailwind CSS. It has a dark/light theme, and the contact form sends through EmailJS.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Sections
 
-## React Compiler
+Hero · About & skills · Projects · Certifications & achievements · Experience · Contact
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run locally
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+npm run dev      # dev server
+npm run build    # production build in dist/
+npm run lint     # oxlint
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Editing content
+
+Each section's content is a plain array at the top of its component in `src/components/`:
+
+- `Projects.jsx`: projects (images go in `public/images/`; set `image: null` for a text placeholder)
+- `Experience.jsx`: work history
+- `Certifications.jsx`: certifications and achievements
+- `About.jsx`: skills and stats
+
+The downloadable CV is `public/CV_Kismat_Poudel.pdf`.

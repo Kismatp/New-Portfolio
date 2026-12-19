@@ -1,16 +1,16 @@
 import React from 'react'
 
 const skills = [
-  { category: 'Frontend', items: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Framer Motion'] },
-  { category: 'Backend', items: ['Node.js', 'Python', 'Express', 'FastAPI', 'PostgreSQL'] },
-  { category: 'AI/ML', items: ['PyTorch', 'TensorFlow', 'Scikit-learn', 'Pandas', 'OpenCV'] },
-  { category: 'Tools', items: ['Git', 'Docker', 'Vercel', 'AWS', 'Figma'] },
+  { category: 'Languages', items: ['Python', 'JavaScript', 'C', 'C++', 'SQL'] },
+  { category: 'AI / ML', items: ['Scikit-learn', 'PyTorch', 'Pandas', 'NumPy', 'OpenCV', 'LangChain'] },
+  { category: 'Web', items: ['React', 'Node.js', 'Express', 'Socket.IO', 'Flask', 'HTML', 'CSS', 'Tailwind CSS'] },
+  { category: 'Tools', items: ['Git', 'GitHub', 'MySQL', 'Jupyter Notebook', 'VS Code'] },
 ]
 
 const stats = [
-  { value: '2+', label: 'Years Learning' },
-  { value: '8+', label: 'Projects Shipped' },
-  { value: '12+', label: 'Technologies' },
+  { value: '7', label: 'Projects' },
+  { value: '4', label: 'Live Demos' },
+  { value: '2', label: 'ML Systems' },
 ]
 
 function About() {
@@ -21,12 +21,11 @@ function About() {
         <header className='section-header animate-in'>
           <p className='section-label'>About</p>
           <h2 id='about-heading' className='section-title text-balance'>
-            Building things<br/>that matter.
+            A little<br/>about me.
           </h2>
           <p className='section-desc'>
-            I&apos;m a computer engineering student passionate about creating meaningful digital experiences.
-            I work across the full stack &mdash; from polished interfaces to machine learning pipelines &mdash;
-            and care deeply about the craft in both.
+            I&apos;m a computer engineer from Nepal. Most of my work sits somewhere between
+            machine learning and web development.
           </p>
         </header>
 
@@ -38,7 +37,7 @@ function About() {
               <div className='aspect-square overflow-hidden bg-[var(--color-bg-muted)] rounded-2xl'>
                 <img
                   src='/images/Image.jpg'
-                  alt='Kismat Poudel working'
+                  alt='Kismat Poudel'
                   className='w-full h-full object-cover transition-transform duration-slower hover:scale-[1.02]'
                 />
               </div>
@@ -61,7 +60,7 @@ function About() {
             </div>
 
             <p className='mt-4 font-mono text-label text-fg-disabled uppercase tracking-wider text-center'>
-              Computer Engineering Student
+              Computer Engineer &middot; Nepal
             </p>
           </div>
 
@@ -69,14 +68,13 @@ function About() {
           <div className='animate-in animate-in-delay-1 space-y-10'>
             <div className='prose max-w-none'>
               <p className='text-body-lg text-fg-muted leading-relaxed mb-6'>
-                Every project is an opportunity to solve real problems. I believe great software
-                should be intuitive, performant, and genuinely delightful to use.
+                I enjoy seeing a project all the way through. Cleaning up the data, training a model,
+                checking whether the results actually hold up, and then building something simple on
+                top so people can use it.
               </p>
               <p className='text-body text-fg-subtle leading-relaxed'>
-                Currently exploring the intersection of AI and user experience &mdash; building tools
-                that augment human creativity rather than replace it. When I&apos;m not coding, you&apos;ll
-                find me reading about systems design, experimenting with new frameworks, or
-                contributing to open source.
+                When I&apos;m not working on models, I like making small web apps and games. It&apos;s
+                usually how I pick up something new.
               </p>
             </div>
 

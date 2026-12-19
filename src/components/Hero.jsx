@@ -23,14 +23,14 @@ function Hero() {
 
           {/* Text content */}
           <div className='animate-in'>
-            <p className='section-label'>Designer & Developer</p>
+            <p className='section-label'>Computer Engineer &middot; ML &amp; Web Developer</p>
             <h1 id='hero-heading' className='text-display-xl font-display text-fg mb-8 text-balance leading-[0.95]'>
               Kismat<br/>
               <span className='gradient-text-accent'>Poudel</span>
             </h1>
             <p className='text-body-lg text-fg-muted max-w-[38ch] mb-10 leading-relaxed'>
-              I build digital experiences that matter,  Web&nbsp;development,
-              machine learning, and AI, crafted with precision.
+              I&apos;m a computer engineer who works with machine learning and builds
+              web apps. I like turning an idea into something people can actually use.
             </p>
             <div className='flex flex-wrap gap-3'>
               <a
@@ -53,7 +53,7 @@ function Hero() {
 
           {/* Profile card */}
           <div className='hidden md:block animate-in animate-in-delay-1'>
-            <div className='relative w-[300px] mx-auto'>
+            <div className='relative w-[300px] mx-auto group'>
               {/* Decorative frame */}
               <div className='absolute inset-0 rounded-2xl border border-[var(--color-border)] opacity-50' />
               <div className='absolute inset-0 rounded-2xl border border-[var(--color-accent)] opacity-20' style={{ clipPath: 'polygon(0 0, 60px 0, 0 60px)' }} />
@@ -82,7 +82,7 @@ function Hero() {
 
               {/* Tech badges */}
               <div className='absolute -top-4 right-4 flex flex-col gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-normal'>
-                {['React', 'Python', 'ML/AI', 'Node.js'].map((tech, i) => (
+                {['Python', 'ML', 'React', 'Node.js'].map((tech, i) => (
                   <span key={tech} className='badge-accent animate-in animate-in-delay-2' style={{ animationDelay: `${300 + i * 60}ms` }}>
                     {tech}
                   </span>

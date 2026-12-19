@@ -3,23 +3,23 @@ import React from 'react'
 const experiences = [
   {
     id: 1,
-    role: 'DataCamp Fellow',
-    company: 'Code for Nepal',
-    period: 'Jun 2025 &ndash; Jan 2026',
+    role: 'Full Stack Development Intern',
+    company: 'Decodelabs',
+    period: 'Aug 2026 - Sep 2026',
     location: 'Remote',
-    description: 'Intensive data science fellowship. Specialized in Python, exploratory data analysis, machine learning pipelines, and data visualization. Completed 15+ projects covering statistical analysis, predictive modeling, and ML deployment.',
-    skills: ['Python', 'Pandas', 'Scikit-learn', 'Matplotlib', 'SQL', 'Git'],
-    type: 'Fellowship',
+    description: 'Worked on full stack features for web apps, using React on the frontend and Node.js with Express on the backend.',
+    skills: ['React', 'JavaScript', 'Node.js', 'Express', 'REST APIs', 'Git'],
+    type: 'Internship',
   },
   {
     id: 2,
-    role: 'Full Stack Development Intern',
-    company: 'Decodelabs',
-    period: 'Aug 2026 &ndash; Sep 2026',
+    role: 'Data Science Fellow',
+    company: 'Code for Nepal & DataCamp',
+    period: 'Jun 2025 - Jan 2026',
     location: 'Remote',
-    description: 'Full stack development internship. Built and maintained production features for client projects using modern React patterns, REST APIs, and cloud deployment. ',
-    skills: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Docker'],
-    type: 'Internship',
+    description: 'Got selected for a data science fellowship. Spent most of it working in Python, exploring datasets and building machine learning pipelines.',
+    skills: ['Python', 'Pandas', 'NumPy', 'Scikit-learn', 'EDA', 'Machine Learning'],
+    type: 'Fellowship',
   },
 ]
 
@@ -60,8 +60,7 @@ function Experience() {
             Work History
           </h2>
           <p className='section-desc'>
-            Professional experiences that shaped my approach to building software.
-            Each role taught me something different about craft, collaboration, and impact.
+            Where I&apos;ve worked and learned so far.
           </p>
         </header>
 
@@ -87,7 +86,7 @@ function Experience() {
                     <span className='font-mono text-label text-fg-disabled uppercase self-center ml-auto'>{exp.period}</span>
                   </div>
 
-                  <div className='flex items-baseline gap-3 mb-3'>
+                  <div className='flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-3'>
                     <h3 className='text-heading-md font-display text-fg'>{exp.role}</h3>
                     <span className='text-body text-fg-subtle'>at</span>
                     <p className='text-body font-medium text-fg-muted'>{exp.company}</p>

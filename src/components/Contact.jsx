@@ -72,22 +72,22 @@ function Contact() {
         <header className='section-header animate-in'>
           <p className='section-label'>Contact</p>
           <h2 id='contact-heading' className='section-title text-balance'>
-            Let&apos;s build<br/>something great.
+            Say<br/>hello.
           </h2>
           <p className='section-desc'>
-            Open to internship opportunities, collaborations, and interesting projects.
-            Drop me a message &mdash; I respond to every inquiry personally.
+            I&apos;m open to jobs, internships and collaborations. If you have
+            something in mind, send me a message.
           </p>
         </header>
 
-        <div className='grid md:grid-cols-[1fr_1.2fr] gap-12 md:gap-16 items-start'>
+        <div className='grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-12 md:gap-16 items-start'>
 
           {/* Left - Contact info */}
           <div className='animate-in space-y-8'>
             <div className='card p-6 md:p-8 bg-[var(--color-bg-elevated)] border border-[var(--color-border)]'>
               <p className='text-body text-fg-muted leading-relaxed'>
-                Whether you have a project in mind, want to collaborate, or just want to say hello,
-                I&apos;d love to hear from you. I typically respond within 24 hours.
+                Got a project, a job opening, or just a question? Write to me and I&apos;ll
+                get back to you, usually within a day.
               </p>
             </div>
 
@@ -117,14 +117,14 @@ function Contact() {
             <div className='p-4 bg-[var(--color-accent-muted)] border border-[var(--color-accent)]/30 rounded-xl'>
               <div className='flex items-center gap-3'>
                 <div className='w-2 h-2 rounded-full bg-success animate-ping' aria-hidden='true' />
-                <span className='font-mono text-label text-accent uppercase tracking-wider'>Currently available for freelance & internships</span>
+                <span className='font-mono text-label text-accent uppercase tracking-wider'>Open to jobs, internships & collaborations</span>
               </div>
             </div>
           </div>
 
           {/* Right - Form */}
           <div className='animate-in animate-in-delay-1'>
-            <form onSubmit={send} className='card p-6 md:p-8 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] space-y-5' noValidate>
+            <form onSubmit={send} className='card p-6 md:p-8 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] space-y-5'>
               <div className='grid sm:grid-cols-2 gap-4'>
                 <div className='form-group'>
                   <label htmlFor='name' className='label'>Name</label>
@@ -165,7 +165,7 @@ function Contact() {
                   required
                   className='textarea'
                 />
-                <p className='form-hint'>I read every message personally &mdash; no bots, no auto-replies.</p>
+                <p className='form-hint'>I read every message myself.</p>
               </div>
 
               <button

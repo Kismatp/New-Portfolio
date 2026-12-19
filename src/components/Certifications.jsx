@@ -4,7 +4,13 @@ const certifications = [
   { title: 'Data Science with Python', issuer: '', year: '2025', icon: 'chart' },
   { title: 'Deep Learning with Python', issuer: '', year: '2025', icon: 'brain' },
   { title: 'AI for Beginners', issuer: 'Microsoft', year: '2025', icon: 'sparkles' },
-  { title: 'Cybersecurity Awareness', issuer: 'Microsoft', year: '2025', icon: 'shield' },
+  { title: 'Introduction to Cybersecurity Awareness', issuer: 'Microsoft', year: '2025', icon: 'shield' },
+]
+
+const achievements = [
+  { title: 'Research Poster, KHWOPA CEEL 2026', detail: 'Presented our research poster at a national conference on computer, electrical, electronics and communication engineering.' },
+  { title: 'Hack The Circle Hackathon 2025', detail: 'Got selected for the hackathon, built a tech solution with my team and presented it.' },
+  { title: 'Hult Prize 2023-24, Campus Semi-Finalist', detail: 'Our team pitched a social-impact startup idea to industry judges and made it to the campus semi-finals.' },
 ]
 
 const IconChart = () => (
@@ -49,8 +55,8 @@ function Certifications() {
             Certifications
           </h2>
           <p className='section-desc'>
-            Continuous learning is core to my practice. These represent recent deep-dives
-            into data science, machine learning, and security fundamentals.
+            Courses I&apos;ve completed, plus a few events and competitions
+            I&apos;ve been part of.
           </p>
         </header>
 
@@ -70,9 +76,23 @@ function Certifications() {
                 <div className='flex-1 min-w-0'>
                   <p className='font-mono text-label text-fg-disabled uppercase mb-2'>{cert.year}</p>
                   <h3 className='text-body font-semibold text-fg leading-snug mb-1'>{cert.title}</h3>
-                  <p className='text-caption text-fg-subtle'>{cert.issuer}</p>
+                  {cert.issuer && <p className='text-caption text-fg-subtle'>{cert.issuer}</p>}
                 </div>
               </div>
+            </article>
+          ))}
+        </div>
+
+        <h3 className='section-label mt-14 mb-6'>Achievements</h3>
+        <div className='grid md:grid-cols-3 gap-4 animate-in animate-in-delay-1'>
+          {achievements.map((a, i) => (
+            <article
+              key={a.title}
+              className='card card-hover p-6 stagger-in'
+              style={{ animationDelay: `${i * 80}ms` }}
+            >
+              <h4 className='text-body font-semibold text-fg leading-snug mb-2'>{a.title}</h4>
+              <p className='text-body-sm text-fg-subtle leading-relaxed'>{a.detail}</p>
             </article>
           ))}
         </div>

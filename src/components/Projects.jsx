@@ -3,42 +3,44 @@ import React from 'react'
 const projects = [
   {
     id: 1,
-    title: 'Baagh-Chaal',
-    subtitle: 'Traditional Board Game',
-    description: 'An interactive implementation of the traditional Nepali tiger-goat strategy game with AI opponent logic and multiplayer support.',
-    tech: ['JavaScript', 'HTML', 'CSS'],
-    github: 'https://github.com/Kismatp/Baghchaal--Nepali-Board-Game',
-    live: 'https://baghchaal.kismatpoudel.com.np/',
-    image: '/images/Baghchaal.jpg',
+    title: 'URL Phishing Detection',
+    subtitle: 'Machine Learning · Team Project',
+    description: 'ML system that classifies phishing vs. legitimate URLs. Trained on 88,648 URLs with 30 selected features; Random Forest reached 93.3% accuracy and 97.9% precision, served through a Flask + MySQL web app.',
+    tech: ['Python', 'Scikit-learn', 'XGBoost', 'Pandas', 'Flask', 'MySQL'],
+    github: 'https://github.com/Kismatp/URL-Phising-Detection-System',
+    live: null,
+    image: null,
+    team: true,
     featured: true,
-  },{
+  },
+  {
     id: 2,
-    title: 'Studio Terra',
-    subtitle: 'Creative Agency Landing',
-    description: 'A bold, minimalist landing page for a fictional design studio. Features smooth scrolling, interactive elements, and responsive design.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    github: 'https://github.com/Kismatp/studio-terra-landing-page',
-    live: 'https://studio-terra.kismatpoudel.com.np/',
-    image: '/images/studio-terra.jpg',
+    title: 'AI Virtual Try-On',
+    subtitle: 'Generative AI · Team Project',
+    description: 'Web-based virtual try-on that fits clothing onto user photos using CatVTON and VITON-HD, with pose estimation, segmentation and garment masking. Explored Stable Diffusion + LoRA for text-to-clothing generation.',
+    tech: ['Python', 'PyTorch', 'Computer Vision', 'Diffusion Models', 'React', 'TypeScript'],
+    github: 'https://github.com/Kismatp/AI-Vitrual-Tryon-System',
+    live: null,
+    image: null,
+    team: true,
     featured: true,
   },
   {
     id: 3,
-    title: 'Expense Tracker',
-    subtitle: 'Personal Finance Manager',
-    description: 'A responsive web app for tracking expenses with real-time calculations, categories, and local storage persistence.',
-    tech: ['HTML', 'CSS', 'JavaScript', 'Local Storage'],
-    github: 'https://github.com/Kismatp/Expense-Tracker',
-    live: 'https://expense-tracker.kismatpoudel.com.np/',
-    image: '/images/expense-tracker.jpg',
+    title: 'Baagh-Chaal',
+    subtitle: 'Traditional Nepali Board Game',
+    description: 'Tigers-vs-goats strategy game with local play, an AI opponent (alpha-beta minimax, three difficulty levels) and online rooms over Socket.IO with server-side move validation.',
+    tech: ['JavaScript', 'Node.js', 'Express', 'Socket.IO', 'HTML', 'CSS'],
+    github: 'https://github.com/Kismatp/Baghchaal--Nepali-Board-Game',
+    live: 'https://baghchaal.kismatpoudel.com.np/',
+    image: '/images/Baghchaal.jpg',
     featured: true,
   },
-  
   {
     id: 4,
     title: 'Book Management',
-    subtitle: 'Full-Stack CRUD System',
-    description: 'A backend-focused system for managing a book inventory with full CRUD operations, REST API, and JSON data persistence.',
+    subtitle: 'Full-Stack CRUD App',
+    description: 'Node.js + Express app for managing a book inventory: REST API, add/search books, client- and server-side validation, and JSON file persistence.',
     tech: ['Node.js', 'Express', 'JavaScript', 'REST API'],
     github: 'https://github.com/Kismatp/book-management-system',
     live: null,
@@ -47,10 +49,32 @@ const projects = [
   },
   {
     id: 5,
+    title: 'Studio Terra',
+    subtitle: 'Creative Agency Landing Page',
+    description: 'Responsive, accessible landing page for a fictional design studio: semantic HTML, mobile-first CSS Grid/Flexbox, fluid type, keyboard-friendly navigation.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    github: 'https://github.com/Kismatp/studio-terra-landing-page',
+    live: 'https://studio-terra.kismatpoudel.com.np/',
+    image: '/images/studio-terra.jpg',
+    featured: false,
+  },
+  {
+    id: 6,
+    title: 'Expense Tracker',
+    subtitle: 'Personal Finance Manager',
+    description: 'Responsive expense tracker with running totals and Local Storage persistence, so data stays across browser sessions.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Local Storage'],
+    github: 'https://github.com/Kismatp/Expense-Tracker',
+    live: 'https://expense-tracker.kismatpoudel.com.np/',
+    image: '/images/expense-tracker.jpg',
+    featured: false,
+  },
+  {
+    id: 7,
     title: 'Tic Tac Toe',
     subtitle: 'Two-Player Game',
-    description: 'A classic two-player Tic Tac Toe implementation with winner detection, game state management, and responsive gameplay.',
-    tech: ['React', 'TypeScript', 'Hooks', 'CSS Modules'],
+    description: 'Classic two-player Tic Tac Toe with winner and draw detection, restart, and a responsive layout.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
     github: 'https://github.com/Kismatp/tic-tac-toe',
     live: 'https://tic-tac-toe.kismatpoudel.com.np/',
     image: '/images/tic-tac-toe.jpg',
@@ -84,8 +108,8 @@ function Projects() {
             Selected<br/>Projects
           </h2>
           <p className='section-desc'>
-            A curated collection of projects spanning web development, AI, and creative coding.
-            Each project represents a unique challenge solved with intention.
+            Some things I&apos;ve built, on my own and with my team. Each one links to
+            its code, so feel free to look around.
           </p>
         </header>
 
@@ -98,12 +122,19 @@ function Projects() {
             >
               {/* Image */}
               <div className='relative overflow-hidden aspect-[4/3] bg-[var(--color-bg-muted)]'>
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className='w-full h-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105'
-                  loading={i < 3 ? 'eager' : 'lazy'}
-                />
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className='w-full h-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105'
+                    loading={i < 3 ? 'eager' : 'lazy'}
+                  />
+                ) : (
+                  <div className='w-full h-full flex flex-col items-center justify-center gap-3 p-6 text-center bg-gradient-to-br from-[var(--color-accent-muted)] to-[var(--color-bg-muted)]' aria-hidden='true'>
+                    <span className='font-display text-display-sm text-accent'>{project.subtitle.split(' · ')[0]}</span>
+                    <span className='font-mono text-label uppercase tracking-wider text-fg-subtle'>{project.tech.slice(0, 3).join(' · ')}</span>
+                  </div>
+                )}
                 {/* Subtle overlay only on hover */}
                 <div className='absolute inset-0 bg-gradient-to-t from-[var(--color-bg)]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300' />
                 {/* Featured badge */}
@@ -120,8 +151,8 @@ function Projects() {
                   <span className='font-mono text-label text-fg-disabled uppercase tracking-wider'>
                     {String(project.id).padStart(2, '0')}
                   </span>
-                  {project.featured && (
-                    <span className='badge-accent text-xs'>Featured</span>
+                  {project.team && (
+                    <span className='badge text-xs'>Team project</span>
                   )}
                 </div>
                 <h3 className='text-heading-md font-display text-fg mb-2 group-hover:text-accent transition-colors duration-fast line-clamp-2'>
@@ -158,8 +189,7 @@ function Projects() {
                     aria-label={`View ${project.title} source code on GitHub`}
                   >
                     <GithubIcon />
-                    <span className='hidden sm:inline'>Code</span>
-                    <span className='sm:hidden'>Code</span>
+                    <span>Code</span>
                   </a>
                   {project.live && (
                     <a
@@ -169,8 +199,7 @@ function Projects() {
                       className='btn-secondary text-sm gap-1.5 flex-1 justify-center min-w-0'
                       aria-label={`View ${project.title} live demo`}
                     >
-                      <span className='hidden sm:inline'>Live</span>
-                      <span className='sm:hidden'>Live</span>
+                      <span>Live</span>
                       <ExternalIcon />
                     </a>
                   )}

@@ -116,6 +116,7 @@ export default {
         'fast': '120ms',
         'normal': '200ms',
         'slow': '350ms',
+        'slower': '500ms',
       },
       transitionTimingFunction: {
         'ease-out-expo': 'cubic-bezier(0.19, 1, 0.22, 1)',

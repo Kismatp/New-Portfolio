@@ -5,6 +5,7 @@ const links = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
   { href: '#projects', label: 'Projects' },
+  { href: '#certifications', label: 'Credentials' },
   { href: '#experience', label: 'Experience' },
   { href: '#contact', label: 'Contact' },
 ]
@@ -110,7 +111,7 @@ function Navbar() {
       <div
         id='mobile-menu'
         className={`md:hidden overflow-hidden transition-all duration-slower ease-out-expo
-          ${mobileOpen ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0'}`}
+          ${mobileOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
         aria-hidden={!mobileOpen}
       >
         <nav className='bg-[var(--color-bg-elevated)] border-t border-[var(--color-border)] px-[var(--space-container)] py-4 flex flex-col gap-1'>
