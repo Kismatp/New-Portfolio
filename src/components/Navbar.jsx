@@ -13,12 +13,26 @@ const links = [
 function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [active, setActive] = useState('#home')
   const { darkMode, toggleDarkMode } = useTheme()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Highlight the nav link for the section currently in view
+  useEffect(() => {
+    const sections = links.map(l => document.querySelector(l.href)).filter(Boolean)
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) setActive(`#${e.target.id}`) })
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    )
+    sections.forEach(s => io.observe(s))
+    return () => io.disconnect()
   }, [])
 
   useEffect(() => {
@@ -58,7 +72,9 @@ function Navbar() {
             <a
               key={href}
               href={href}
-              className='text-sm font-medium text-fg-subtle hover:text-fg transition-colors duration-fast focus-ring rounded-sm px-2 py-1 -mx-1 relative after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-0.5 after:bg-accent after:transition-all after:duration-normal hover:after:w-full'
+              aria-current={active === href ? 'true' : undefined}
+              className={`text-sm font-medium hover:text-fg transition-colors duration-fast focus-ring rounded-sm px-2 py-1 -mx-1 relative after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:h-0.5 after:bg-accent after:transition-all after:duration-normal hover:after:w-full
+                ${active === href ? 'text-fg after:w-full' : 'text-fg-subtle after:w-0'}`}
             >
               {label}
             </a>
@@ -120,7 +136,9 @@ function Navbar() {
               key={href}
               href={href}
               onClick={() => setMobileOpen(false)}
-              className='py-3 text-sm font-medium text-fg-muted hover:text-fg transition-colors duration-fast focus-ring rounded-md px-2'
+              aria-current={active === href ? 'true' : undefined}
+              className={`py-3 text-sm font-medium hover:text-fg transition-colors duration-fast focus-ring rounded-md px-2
+                ${active === href ? 'text-accent' : 'text-fg-muted'}`}
             >
               {label}
             </a>

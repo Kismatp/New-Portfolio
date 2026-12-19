@@ -82,7 +82,7 @@ export default {
         'body': ['1rem', { lineHeight: '1.6', letterSpacing: '-0.005em' }],
         'body-sm': ['0.875rem', { lineHeight: '1.6' }],
         'caption': ['0.75rem', { lineHeight: '1.5', letterSpacing: '0.02em' }],
-        'label': ['0.625rem', { lineHeight: '1.5', letterSpacing: '0.15em', textTransform: 'uppercase' }],
+        'label': ['0.6875rem', { lineHeight: '1.5', letterSpacing: '0.12em' }],
       },
       spacing: {
         'space-xs': '0.25rem',   // 4px

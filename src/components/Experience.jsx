@@ -49,9 +49,16 @@ const typeStyles = {
   Freelance: { bg: 'var(--color-error-bg)', color: 'var(--color-error)', icon: <BadgeRocket /> },
 }
 
+const PinIcon = () => (
+  <svg className='w-3.5 h-3.5' fill='none' stroke='currentColor' strokeWidth={2} viewBox='0 0 24 24' aria-hidden='true'>
+    <path strokeLinecap='round' strokeLinejoin='round' d='M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z' />
+    <path strokeLinecap='round' strokeLinejoin='round' d='M15 11a3 3 0 11-6 0 3 3 0 016 0z' />
+  </svg>
+)
+
 function Experience() {
   return (
-    <section id='experience' className='section bg-[var(--color-bg)] border-t border-[var(--color-border)]' aria-labelledby='experience-heading'>
+    <section id='experience' className='section bg-[var(--color-bg-alt)] border-t border-[var(--color-border)]' aria-labelledby='experience-heading'>
       <div className='container'>
 
         <header className='section-header animate-in'>
@@ -64,56 +71,42 @@ function Experience() {
           </p>
         </header>
 
-        <div className='max-w-2xl animate-in animate-in-delay-1'>
-          {experiences.map((exp, i) => {
+        <div className='space-y-6 animate-in animate-in-delay-1'>
+          {experiences.map((exp) => {
             const style = typeStyles[exp.type] || typeStyles.Fellowship
             return (
               <article
                 key={exp.id}
-                className='relative group pl-8 md:pl-12 pb-14 last:pb-0 stagger-in'
-                style={{ animationDelay: `${i * 100}ms` }}
+                className='card card-hover group grid md:grid-cols-[220px_minmax(0,1fr)] overflow-hidden'
               >
-                {/* Timeline track */}
-                <div className='absolute left-[7px] md:left-[11px] top-0 bottom-0 w-px bg-[var(--color-border)]' />
-                {/* Dot */}
-                <div className='absolute left-0 md:left-[4px] top-[8px] w-3.5 h-3.5 rounded-full bg-[var(--color-bg-elevated)] border-2 border-[var(--color-border)] group-hover:border-accent group-hover:bg-accent transition-all duration-fast z-10' />
-
-                <div className='card-hover p-6 md:p-7 bg-[var(--color-bg-elevated)] border border-[var(--color-border)]'>
-                  <div className='flex flex-wrap items-start gap-3 mb-4'>
-                    <span className='badge' style={{ backgroundColor: style.bg, color: style.color, borderColor: 'transparent' }}>
-                      <span className='flex items-center gap-1.5'>{style.icon}{exp.type}</span>
-                    </span>
-                    <span className='font-mono text-label text-fg-disabled uppercase self-center ml-auto'>{exp.period}</span>
-                  </div>
-
-                  <div className='flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-3'>
-                    <h3 className='text-heading-md font-display text-fg'>{exp.role}</h3>
-                    <span className='text-body text-fg-subtle'>at</span>
-                    <p className='text-body font-medium text-fg-muted'>{exp.company}</p>
-                  </div>
-
-                  <p className='flex items-center gap-1.5 text-caption font-mono text-fg-disabled uppercase tracking-wider mb-4'>
-                    <svg className='w-3.5 h-3.5' fill='none' stroke='currentColor' strokeWidth={2} viewBox='0 0 24 24' aria-hidden='true'>
-                      <path strokeLinecap='round' strokeLinejoin='round' d='M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z' />
-                      <path strokeLinecap='round' strokeLinejoin='round' d='M15 11a3 3 0 11-6 0 3 3 0 016 0z' />
-                    </svg>
+                {/* Meta column */}
+                <div className='p-6 md:p-8 flex md:flex-col flex-wrap items-center md:items-start gap-3 md:gap-4 border-b md:border-b-0 md:border-r border-[var(--color-border)]'>
+                  <span className='badge' style={{ backgroundColor: style.bg, color: style.color, borderColor: 'transparent' }}>
+                    <span className='flex items-center gap-1.5'>{style.icon}{exp.type}</span>
+                  </span>
+                  <p className='font-mono text-label text-fg-muted uppercase tracking-wider'>{exp.period}</p>
+                  <p className='flex items-center gap-1.5 font-mono text-label text-fg-subtle uppercase tracking-wider'>
+                    <PinIcon />
                     {exp.location}
                   </p>
+                </div>
 
-                  <p className='text-body text-fg-subtle leading-relaxed mb-5'>{exp.description}</p>
-
-                  <div className='flex flex-wrap gap-2'>
-                    {exp.skills.map((skill, j) => (
-                      <span
+                {/* Content */}
+                <div className='p-6 md:p-8'>
+                  <h3 className='text-heading-md font-display text-fg group-hover:text-accent transition-colors duration-fast'>{exp.role}</h3>
+                  <p className='text-body font-medium text-fg-muted mt-1 mb-4'>{exp.company}</p>
+                  <p className='text-body text-fg-subtle leading-relaxed mb-6'>{exp.description}</p>
+                  <ul className='flex flex-wrap gap-2'>
+                    {exp.skills.map((skill) => (
+                      <li
                         key={skill}
-                        className='px-2.5 py-1 text-caption font-medium text-fg-subtle bg-[var(--color-bg-muted)] border border-[var(--color-border)] rounded-md
-                                 transition-all duration-fast hover:border-accent hover:text-accent hover:bg-[var(--color-accent-muted)]'
-                        style={{ animationDelay: `${j * 40}ms` }}
+                        className='px-2.5 py-1 text-caption font-medium text-fg-muted bg-[var(--color-bg-muted)] border border-[var(--color-border)] rounded-md
+                                   transition-colors duration-fast hover:border-[var(--color-accent)] hover:text-accent'
                       >
                         {skill}
-                      </span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               </article>
             )

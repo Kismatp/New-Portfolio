@@ -1,27 +1,40 @@
 import React from 'react'
+import { GithubIcon, ExternalIcon } from './icons'
 
 const projects = [
   {
     id: 1,
     title: 'URL Phishing Detection',
-    subtitle: 'Machine Learning · Team Project',
+    subtitle: 'Machine Learning',
     description: 'ML system that classifies phishing vs. legitimate URLs. Trained on 88,648 URLs with 30 selected features; Random Forest reached 93.3% accuracy and 97.9% precision, served through a Flask + MySQL web app.',
     tech: ['Python', 'Scikit-learn', 'XGBoost', 'Pandas', 'Flask', 'MySQL'],
     github: 'https://github.com/Kismatp/URL-Phising-Detection-System',
     live: null,
     image: null,
+    visual: {
+      type: 'metrics',
+      items: [
+        { value: '93.3%', label: 'Accuracy' },
+        { value: '97.9%', label: 'Precision' },
+        { value: '88.6K', label: 'URLs' },
+      ],
+    },
     team: true,
     featured: true,
   },
   {
     id: 2,
     title: 'AI Virtual Try-On',
-    subtitle: 'Generative AI · Team Project',
+    subtitle: 'Generative AI',
     description: 'Web-based virtual try-on that fits clothing onto user photos using CatVTON and VITON-HD, with pose estimation, segmentation and garment masking. Explored Stable Diffusion + LoRA for text-to-clothing generation.',
     tech: ['Python', 'PyTorch', 'Computer Vision', 'Diffusion Models', 'React', 'TypeScript'],
     github: 'https://github.com/Kismatp/AI-Vitrual-Tryon-System',
     live: null,
     image: null,
+    visual: {
+      type: 'steps',
+      items: ['Photo', 'Pose', 'Segment', 'Try-on'],
+    },
     team: true,
     featured: true,
   },
@@ -82,24 +95,57 @@ const projects = [
   },
 ]
 
-const ExternalIcon = () => (
-  <svg className='w-3.5 h-3.5' fill='none' stroke='currentColor' strokeWidth={2} viewBox='0 0 24 24'>
-    <path strokeLinecap='round' strokeLinejoin='round' d='M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14' />
-  </svg>
-)
+// Designed visual for projects without a screenshot
+function ProjectVisual({ project }) {
+  const { visual } = project
+  return (
+    <div className='relative w-full h-full flex flex-col justify-center gap-6 p-6 overflow-hidden bg-gradient-to-br from-[var(--color-accent-muted)] via-[var(--color-bg-muted)] to-[var(--color-bg-muted)]' aria-hidden='true'>
+      <div className='dot-grid opacity-30' />
+      <p className='relative font-mono text-label uppercase tracking-wider text-accent'>{project.subtitle.split(' · ')[0]}</p>
 
-const GithubIcon = () => (
-  <svg className='w-4 h-4' fill='currentColor' viewBox='0 0 24 24' aria-hidden='true'>
-    <path d='M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z' />
-  </svg>
-)
+      {visual?.type === 'metrics' && (
+        <div className='relative grid grid-cols-3 gap-2'>
+          {visual.items.map((m) => (
+            <div key={m.label} className='rounded-lg bg-[var(--color-bg-elevated)] border border-[var(--color-border)] px-2 py-3 text-center shadow-elevation-1'>
+              <p className='font-display text-heading-md text-fg leading-none'>{m.value}</p>
+              <p className='mt-1.5 font-mono text-[0.625rem] uppercase tracking-wider text-fg-subtle mx-auto'>{m.label}</p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {visual?.type === 'steps' && (
+        <div className='relative flex items-center justify-between gap-1'>
+          {visual.items.map((step, i) => (
+            <React.Fragment key={step}>
+              <div className='flex flex-col items-center gap-2'>
+                <span className={`w-11 h-11 rounded-full flex items-center justify-center font-display font-semibold text-sm border shadow-elevation-1
+                  ${i === visual.items.length - 1
+                    ? 'bg-[var(--color-accent)] text-[var(--color-bg)] border-transparent'
+                    : 'bg-[var(--color-bg-elevated)] text-fg border-[var(--color-border)]'}`}>
+                  {i + 1}
+                </span>
+                <span className='font-mono text-[0.625rem] uppercase tracking-wider text-fg-subtle'>{step}</span>
+              </div>
+              {i < visual.items.length - 1 && (
+                <span className='flex-1 h-px bg-[var(--color-border-strong)] -mt-6' />
+              )}
+            </React.Fragment>
+          ))}
+        </div>
+      )}
+
+      <p className='relative font-mono text-label uppercase tracking-wider text-fg-subtle'>{project.tech.slice(0, 3).join(' · ')}</p>
+    </div>
+  )
+}
 
 function Projects() {
   const [showAll, setShowAll] = React.useState(false)
   const visible = showAll ? projects : projects.filter(p => p.featured)
 
   return (
-    <section id='projects' className='section bg-[var(--color-bg)] border-t border-[var(--color-border)]' aria-labelledby='projects-heading'>
+    <section id='projects' className='section bg-[var(--color-bg-alt)] border-t border-[var(--color-border)]' aria-labelledby='projects-heading'>
       <div className='container'>
 
         <header className='section-header animate-in'>
@@ -117,11 +163,11 @@ function Projects() {
           {visible.map((project, i) => (
             <article
               key={project.id}
-              className='card card-hover overflow-hidden stagger-in group'
+              className='card card-hover overflow-hidden stagger-in group flex flex-col'
               style={{ animationDelay: `${i * 80}ms` }}
             >
               {/* Image */}
-              <div className='relative overflow-hidden aspect-[4/3] bg-[var(--color-bg-muted)]'>
+              <div className='relative overflow-hidden aspect-[4/3] bg-[var(--color-bg-muted)] border-b border-[var(--color-border)]'>
                 {project.image ? (
                   <img
                     src={project.image}
@@ -130,23 +176,19 @@ function Projects() {
                     loading={i < 3 ? 'eager' : 'lazy'}
                   />
                 ) : (
-                  <div className='w-full h-full flex flex-col items-center justify-center gap-3 p-6 text-center bg-gradient-to-br from-[var(--color-accent-muted)] to-[var(--color-bg-muted)]' aria-hidden='true'>
-                    <span className='font-display text-display-sm text-accent'>{project.subtitle.split(' · ')[0]}</span>
-                    <span className='font-mono text-label uppercase tracking-wider text-fg-subtle'>{project.tech.slice(0, 3).join(' · ')}</span>
-                  </div>
+                  <ProjectVisual project={project} />
                 )}
                 {/* Subtle overlay only on hover */}
-                <div className='absolute inset-0 bg-gradient-to-t from-[var(--color-bg)]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300' />
                 {/* Featured badge */}
                 {project.featured && (
-                  <span className='absolute top-3 left-3 badge-accent z-10'>
+                  <span className='absolute top-3 left-3 badge-accent z-10 shadow-elevation-1' style={{ backgroundColor: 'var(--color-bg-elevated)' }}>
                     Featured
                   </span>
                 )}
               </div>
 
               {/* Info */}
-              <div className='p-5 flex flex-col flex-1 min-h-[220px]'>
+              <div className='p-6 flex flex-col flex-1'>
                 <div className='flex items-center gap-3 mb-3'>
                   <span className='font-mono text-label text-fg-disabled uppercase tracking-wider'>
                     {String(project.id).padStart(2, '0')}
@@ -159,16 +201,15 @@ function Projects() {
                   {project.title}
                 </h3>
                 <p className='text-body-sm text-fg-muted mb-3 line-clamp-1'>{project.subtitle}</p>
-                <p className='text-body text-fg-subtle leading-relaxed mb-4 flex-1 line-clamp-3'>
+                <p className='text-body-sm text-fg-subtle leading-relaxed mb-5 line-clamp-3'>
                   {project.description}
                 </p>
-                <div className='flex flex-wrap gap-1.5 mb-4'>
-                  {project.tech.slice(0, 4).map((t, j) => (
+                <div className='flex flex-wrap gap-1.5 mb-5'>
+                  {project.tech.slice(0, 4).map((t) => (
                     <span
                       key={t}
                       className='px-2.5 py-1 text-caption font-medium text-fg-subtle bg-[var(--color-bg-muted)] border border-[var(--color-border)] rounded-md
                                transition-all duration-fast hover:border-accent hover:text-accent hover:bg-[var(--color-accent-muted)]'
-                      style={{ animationDelay: `${j * 40}ms` }}
                     >
                       {t}
                     </span>
@@ -210,10 +251,11 @@ function Projects() {
         </div>
 
         {projects.length > 3 && (
-          <div className='mt-10 text-center animate-in animate-in-delay-2'>
+          <div className='mt-12 text-center'>
             <button
               onClick={() => setShowAll(v => !v)}
-              className='btn-ghost gap-2'
+              aria-expanded={showAll}
+              className='btn-secondary gap-2'
             >
               {showAll ? (
                 <>
